@@ -1,0 +1,27 @@
+name: Checkmate
+options:
+  minimumXcodeGenVersion: 2.38.0
+  deploymentTarget:
+    iOS: '16.0'
+packages: {}
+targets:
+  Checkmate:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Resources
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.example.checkmate
+      INFOPLIST_FILE: Resources/Info.plist
+    scheme:
+      testTargets:
+        - CheckmateTests
+  CheckmateTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/CheckmateTests
+    dependencies:
+      - target: Checkmate
+
